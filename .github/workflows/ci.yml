@@ -1,0 +1,45 @@
+name: CI
+
+# Runs on every push to main, feature/* and bugfix/* branches,
+# and on every pull request that targets main.
+on:
+  push:
+    branches:
+      - main
+      - 'feature/**'
+      - 'bugfix/**'
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  php-checks:
+    name: PHP lint and tests
+    runs-on: ubuntu-latest   # free GitHub-hosted Linux runner
+
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+
+      - name: Show PHP version
+        run: php -v
+
+      - name: PHP syntax check (php -l on every .php file)
+        run: |
+          status=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" || status=1
+          done < <(find . -type f -name '*.php' -not -path './vendor/*' -print0)
+          if [ "$status" -ne 0 ]; then
+            echo "::error::PHP syntax errors found (see the lines above)."
+          fi
+          exit $status
+
+      - name: Run contact-form tests
+        run: php tests/run_tests.php
