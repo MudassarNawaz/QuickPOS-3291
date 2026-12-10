@@ -6,11 +6,11 @@ Management, FAST-NUCES Chiniot-Faisalabad, Fall 2026.
 
 | | |
 |---|---|
-| **Group ID** | `<GROUP-ID>` |
-| **Member 1** | `<Full Name>` – `<Roll No>` – GitHub `@<username>` |
-| **Member 2** | `<Full Name>` – `<Roll No>` – GitHub `@<username>` |
-| **Jira project** | `<Jira project URL>` |
-| **Repository** | `<GitHub repo URL>` |
+| **Group ID** | `3291` |
+| **Member 1** | `Mudassar Nawaz` – `22F-3291` – GitHub `@<username>` |
+| **Member 2** | `Muhammad Asad Asghar` – `22F-3390` – GitHub `@<username>` |
+| **Jira project** | `https://recruitax.atlassian.net/jira/software/projects/QP/boards/100/backlog` |
+| **Repository** | `https://github.com/MudassarNawaz/QuickPOS-3291.git` |
 
 ## Features
 
